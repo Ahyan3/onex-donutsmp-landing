@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OneX | DonutSMP – Discord Community & Services</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron (game font) + Exo 2 modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif;
+    }
+    h1, h2, h3, .game-font, .nav-font {
+      font-family: 'Orbitron', 'Exo 2', monospace;
+      letter-spacing: -0.01em;
+    }
+    body {
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #030614);
+    }
+    .glass-panel {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .glass-card {
+      background: rgba(8, 18, 38, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(245, 158, 11, 0.6);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.2);
+    }
+    .neon-btn {
+      background: linear-gradient(105deg, #b45309 0%, #f59e0b 100%);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+      transition: all 0.2s;
+    }
+    .neon-btn:hover {
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.7);
+      transform: scale(1.02);
+    }
+    .rule-card {
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 3px solid #f59e0b;
+    }
+    .game-grid-bg {
+      background-image: 
+        linear-gradient(rgba(245, 158, 11, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a1128;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 10px;
+    }
+    .discord-badge {
+      background: #5865F2;
+    }
+  </style>
+</head>
+<body class="bg-[#020617] text-gray-200 scroll-smooth game-grid-bg">
+
+  <!-- =============================================
+  /*         ONEX × DONUTSMP LANDING PAGE            */
+  /*   Discord Community & Services                  */
+  /*   NO MINECRAFT SERVER - Only Discord Services   */
+  /*   Est. May 2026 | Discord: discord.gg/xMutJrgGP */
+  /*   Domain: https://onex.builders                 */
+  /*   Features: Money ways, Farms, Base Attack,     */
+  /*            Base Designing, Schematics           */
+  /*   Game Version Reference: 1.21 (Minecraft)      */
+  /*   Java: donutsmp.net | Bedrock: donutsmp.net:19132 */
+  /*                                                */
+  /*   TO CHANGE:                                   */
+  /*   - Discord invite: https://discord.gg/xMutJrgGP */
+  /*   - Website: https://onex.builders              */
+  /*   - Apply link: /apply page                    */
+  ============================================= -->
+
+  <!-- NAVIGATION -->
+  <nav class="w-full fixed top-0 z-50 bg-[#020617]/80 backdrop-blur-2xl border-b border-orange-500/20 shadow-2xl">
+    <div class="container mx-auto px-5 py-4 flex flex-wrap justify-between items-center">
+      <div class="flex items-center space-x-2 group cursor-pointer">
+        <div class="text-3xl filter drop-shadow-lg animate-pulse">🍩</div>
+        <div class="game-font font-extrabold text-2xl tracking-wider bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 bg-clip-text text-transparent">OneX</div>
+        <span class="hidden md:inline-block text-[10px] font-mono bg-amber-600/30 border border-amber-500/40 px-2 py-0.5 rounded-full text-amber-300 ml-1">DonutSMP</span>
+      </div>
+      
+      <div class="hidden md:flex space-x-8 text-gray-300 font-medium">
+        <a href="#home" class="hover:text-amber-400 transition-all duration-300 text-sm uppercase tracking-wider">Home</a>
+        <a href="#features" class="hover:text-amber-400 transition-all duration-300 text-sm uppercase tracking-wider">Services</a>
+        <a href="#gameplay" class="hover:text-amber-400 transition-all duration-300 text-sm uppercase tracking-wider">Gameplay</a>
+        <a href="#rules" class="hover:text-amber-400 transition-all duration-300 text-sm uppercase tracking-wider">Rules</a>
+        <a href="#join" class="hover:text-amber-400 transition-all duration-300 text-sm uppercase tracking-wider">Join</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <a href="#apply" class="hidden md:inline-block neon-btn px-5 py-2 rounded-full text-sm font-bold tracking-wide text-white shadow-lg transition">📋 Apply Team</a>
+        <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none text-white/80">☰</button>
+      </div>
+    </div>
+    
+    <div id="mobile-menu" class="hidden md:hidden bg-[#030617]/95 backdrop-blur-xl border-t border-orange-500/20 px-5 py-4 flex flex-col space-y-4 text-base">
+      <a href="#home" class="hover:text-amber-400 py-1 transition uppercase text-sm">Home</a>
+      <a href="#features" class="hover:text-amber-400 py-1 transition uppercase text-sm">Services</a>
+      <a href="#gameplay" class="hover:text-amber-400 py-1 transition uppercase text-sm">Gameplay</a>
+      <a href="#rules" class="hover:text-amber-400 py-1 transition uppercase text-sm">Rules</a>
+      <a href="#join" class="hover:text-amber-400 py-1 transition uppercase text-sm">Join</a>
+      <a href="#apply" class="bg-gradient-to-r from-amber-700 to-orange-600 text-center rounded-full py-2 mt-2 font-bold">Apply Team</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION - clarified Discord community only -->
+  <section id="home" class="relative pt-28 md:pt-36 pb-20 px-5 overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-amber-600/20 rounded-full blur-[120px] -z-10"></div>
+    <div class="container mx-auto max-w-6xl relative z-10 flex flex-col lg:flex-row items-center gap-12">
+      <div class="flex-1 text-center lg:text-left">
+        <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-amber-600/20 border border-amber-500/40 backdrop-blur-md text-amber-300 text-sm font-mono tracking-wide">
+          🍩 DISCORD COMMUNITY • SERVICES & TOOLS • EST. MAY 2026
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black tracking-tighter leading-tight game-font">
+          <span class="bg-gradient-to-r from-amber-300 via-orange-400 to-amber-500 bg-clip-text text-transparent">Welcome to</span><br>
+          <span class="text-white drop-shadow-2xl">OneX <span class="text-amber-400">DonutSMP</span></span>
+        </h1>
+        <p class="text-gray-300 text-lg md:text-xl mt-6 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          💬 A vibrant Discord community for Minecraft enthusiasts • Money Ways • Farms • Base Attacks • Designing • Schematics
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8 justify-center lg:justify-start">
+          <a href="https://discord.gg/xMutJrgGP" target="_blank" class="neon-btn px-8 py-3.5 rounded-full font-bold tracking-wide text-white shadow-2xl transition-all transform hover:scale-105 flex items-center gap-2">🍩 Join Discord Server</a>
+          <a href="#apply" class="bg-white/5 backdrop-blur-sm border border-white/20 hover:bg-white/10 px-8 py-3.5 rounded-full font-semibold transition-all">📋 Apply for Team</a>
+        </div>
+        <div class="mt-8 flex items-center gap-5 justify-center lg:justify-start text-sm text-gray-400">
+          <span class="flex items-center gap-1">💬 Friendly Community</span>
+          <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+          <span class="flex items-center gap-1">🎮 Minecraft 1.21</span>
+          <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+          <span class="flex items-center gap-1">🏰 SMP Tools</span>
+        </div>
+      </div>
+      <div class="flex-1 relative flex justify-center">
+        <div class="relative w-72 h-72 md:w-96 md:h-96 rounded-full bg-amber-600/20 blur-3xl absolute -z-10"></div>
+        <div class="grid grid-cols-2 gap-3 p-2 glass-panel rounded-3xl border border-amber-500/30 shadow-2xl">
+          <img src="https://placehold.co/400x400/0a1128/f59e0b?text=DonutSMP&font=orbitron" alt="DonutSMP Logo" class="rounded-xl shadow-lg w-full object-cover">
+          <img src="https://placehold.co/400x400/0f172a/fbbf24?text=Farms+Base" alt="Base Attack" class="rounded-xl shadow-lg w-full object-cover">
+          <img src="https://placehold.co/400x400/0a0f1e/fcd34d?text=Schematics" alt="Schematics" class="rounded-xl shadow-lg w-full object-cover col-span-2 md:col-span-1">
+          <img src="https://placehold.co/400x400/111827/fde047?text=Designing" alt="Designing" class="rounded-xl shadow-lg w-full object-cover hidden md:block">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE HIGHLIGHTS (Money ways, Farms, Base Attack, Designing, Schematics) -->
+  <section id="features" class="py-20 px-5 relative bg-[#010314]/40">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-amber-400 font-mono text-sm tracking-wider border-b border-amber-500/40 inline-block pb-1">✦ DONUTSMP SERVICES ✦</span>
+        <h2 class="text-4xl md:text-5xl font-black mt-4 mb-4 game-font"><span class="text-white">Our</span> <span class="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">Community Features</span></h2>
+        <p class="text-gray-400">Exclusive Discord tools, guides, and resources for Minecraft SMP players.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">💰</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Money Ways</h3>
+          <p class="text-gray-300 mt-2 text-sm">Economy guides, trading strategies, and money-making methods for SMP servers.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">🌾</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Massive Farms</h3>
+          <p class="text-gray-300 mt-2 text-sm">Farm designs, efficient redstone contraptions, and crop optimization tutorials.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">⚔️</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Base Attack</h3>
+          <p class="text-gray-300 mt-2 text-sm">Raiding strategies, defense tactics, and PvP combat guides.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">🏰</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Base Designing</h3>
+          <p class="text-gray-300 mt-2 text-sm">Blueprints, building ideas, and aesthetic design tips.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">📐</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Schematics</h3>
+          <p class="text-gray-300 mt-2 text-sm">Schematic library, sharing builds, and worldedit resources.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-5xl mb-3">🛠️</div>
+          <h3 class="text-2xl font-bold game-font text-amber-300">Development</h3>
+          <p class="text-gray-300 mt-2 text-sm">Plugin discussions, coding help, and server development resources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMEPLAY INFO + SERVER ADDRESSES (reference only) -->
+  <section id="gameplay" class="py-16 px-5">
+    <div class="container mx-auto max-w-5xl">
+      <div class="glass-panel rounded-2xl p-8 md:p-10 border border-amber-500/20">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-3xl game-font font-bold text-amber-300">🍩 Minecraft 1.21 Resources</h3>
+            <p class="text-gray-300 mt-2">We provide guides, tools, and a community for Minecraft 1.21 SMP gameplay. Connect with other players, share your bases, and learn new strategies.</p>
+            <div class="mt-6 space-y-3">
+              <div class="bg-black/40 rounded-lg p-3 border border-amber-500/30">
+                <span class="font-mono text-amber-400">🎮 Java Edition Reference:</span>
+                <code class="block text-white text-lg font-bold mt-1">donutsmp.net</code>
+              </div>
+              <div class="bg-black/40 rounded-lg p-3 border border-amber-500/30">
+                <span class="font-mono text-amber-400">📱 Bedrock Edition Reference:</span>
+                <code class="block text-white text-lg font-bold mt-1">donutsmp.net:19132</code>
+              </div>
+              <div class="bg-black/40 rounded-lg p-3 border border-amber-500/30">
+                <span class="font-mono text-amber-400">✨ Game Version:</span>
+                <code class="block text-white text-lg font-bold mt-1">Minecraft 1.21</code>
+              </div>
+            </div>
+          </div>
+          <div class="bg-black/30 rounded-xl p-5 text-center border border-amber-500/30">
+            <div class="text-5xl mb-2">🌐</div>
+            <p class="font-mono text-lg text-amber-300 font-bold">onex.builders</p>
+            <p class="text-xs text-gray-400 mt-1">Our official website — resources, guides, and community hub</p>
+            <a href="https://onex.builders" target="_blank" class="inline-block mt-4 text-amber-400 hover:text-amber-300 text-sm underline">Visit Website →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES SECTION (full 10 rules) -->
+  <section id="rules" class="py-20 px-5 relative bg-[#010314]/60">
+    <div class="container mx-auto max-w-5xl">
+      <div class="text-center mb-12">
+        <span class="text-amber-400 font-mono text-sm">📜 COMMUNITY GUIDELINES</span>
+        <h2 class="text-4xl font-black game-font mt-2">OneX <span class="text-amber-400">Rules</span></h2>
+        <p class="text-gray-400 mt-2">Follow these to keep the donut sweet for everyone 🍩</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🤝 1. Be respectful</span><br>No harassment, bullying, threats or disrespect. Treat everyone how you want to be treated.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🗑️ 2. No spamming</span><br>No flooding, long messages, or emoji spam. Keep chat clean.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🔒 3. No leaking information</span><br>Don't share private info (name, age, pictures) without permission.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🔕 4. No useless pings</span><br>Don't ping staff without reason. We will respond ASAP.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🎭 5. No impersonation</span><br>Don't pretend to be someone else (name/pfp).</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">✅ 6. No misusing channels</span><br>Use channels for their purpose (#market for selling, #chat for general).</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🗣️ 7. Speak English</span><br>Mostly English, other languages allowed a bit.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">🍩 8. Follow DonutSMP rules</span><br>What's punishable in-game is also punishable here (for those who play together).</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">👥 9. Alt accounts</span><br>No using alts for unfair advantages or evading punishment.</div>
+        <div class="rule-card p-4 rounded-lg"><span class="font-bold text-amber-400">📃 10. Discord's TOS</span><br>Follow Discord's Terms of Service at all times.</div>
+      </div>
+      <div class="mt-6 text-center text-xs text-gray-500 italic">🧠 Common sense applies. Don't use loopholes.</div>
+    </div>
+  </section>
+
+  <!-- APPLY SECTION -->
+  <section id="apply" class="py-16 px-5">
+    <div class="container mx-auto max-w-4xl">
+      <div class="glass-panel rounded-2xl p-8 md:p-10 text-center border border-amber-500/30">
+        <div class="text-5xl mb-3">🛠️</div>
+        <h2 class="text-3xl md:text-4xl font-black game-font">Join the <span class="text-amber-400">OneX Team</span></h2>
+        <p class="text-gray-300 mt-2">We're looking for dedicated Technical Team members & Helpers!</p>
+        <div class="grid md:grid-cols-2 gap-6 mt-8 text-left">
+          <div class="bg-black/30 p-4 rounded-xl">
+            <h3 class="font-bold text-amber-400 text-xl">⚙️ Technical Team</h3>
+            <p class="text-sm text-gray-300 mt-1">Discord bot development, server management, resource creation, and community tools.</p>
+          </div>
+          <div class="bg-black/30 p-4 rounded-xl">
+            <h3 class="font-bold text-amber-400 text-xl">🤝 Helpers / Staff</h3>
+            <p class="text-sm text-gray-300 mt-1">Support members, moderate chat, host events, and maintain positive atmosphere.</p>
+          </div>
+        </div>
+        <a href="https://onex.builders/apply" target="_blank" class="inline-block mt-8 neon-btn px-8 py-3 rounded-full font-bold text-white shadow-lg transition hover:scale-105">📋 Apply Now (onex.builders/apply)</a>
+        <p class="text-xs text-gray-500 mt-4">Applications open for dedicated people — be active and helpful!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN SECTION - Discord focus -->
+  <section id="join" class="py-20 px-5 relative">
+    <div class="container mx-auto max-w-5xl text-center">
+      <div class="glass-panel rounded-3xl p-8 md:p-12 shadow-2xl border border-amber-500/40">
+        <span class="text-amber-300 font-mono text-xs bg-amber-900/30 px-3 py-1 rounded-full">>_ join our community</span>
+        <h2 class="text-3xl md:text-5xl font-black mt-4 game-font">Join the <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">DonutSMP Discord</span></h2>
+        <p class="text-gray-300 mt-3 max-w-lg mx-auto">Get access to guides, tools, community events, and support!</p>
+        
+        <!-- Discord Button -->
+        <div class="mt-8">
+          <a href="https://discord.gg/xMutJrgGP" target="_blank" class="inline-flex items-center gap-3 discord-badge px-8 py-4 rounded-2xl font-bold text-white shadow-xl transition-all hover:scale-105 hover:shadow-2xl text-xl">
+            <span class="text-3xl">💬</span> Join Our Discord Server
+            <span class="text-sm bg-white/20 px-2 py-1 rounded">free</span>
+          </a>
+        </div>
+        
+        <!-- Community Stats -->
+        <div class="mt-8 flex flex-wrap justify-center gap-6 text-center">
+          <div>
+            <div class="text-2xl font-bold text-amber-400">🎮 Minecraft 1.21</div>
+            <p class="text-xs text-gray-400">Latest version resources</p>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-amber-400">🍩 DonutSMP</div>
+            <p class="text-xs text-gray-400">Community-driven</p>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-amber-400">📐 Schematics</div>
+            <p class="text-xs text-gray-400">Build sharing</p>
+          </div>
+        </div>
+        
+        <!-- Website Link -->
+        <div class="mt-6 pt-4 border-t border-white/10">
+          <a href="https://onex.builders" target="_blank" class="text-amber-400 hover:text-amber-300 transition flex items-center justify-center gap-2">
+            🌐 Official Website: onex.builders
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 px-5 border-t border-amber-900/40 bg-[#010314]">
+    <div class="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <div class="text-2xl">🍩</div>
+        <div class="game-font font-bold text-xl bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">OneX</div>
+        <span class="text-[10px] text-gray-500 ml-1">— DonutSMP Community</span>
+      </div>
+      <div class="text-gray-500 text-xs text-center">
+        © 2025-2026 OneX Network. Discord community | Est. May 2026
+      </div>
+      <div class="flex space-x-5 text-gray-400 text-xs">
+        <a href="#" class="hover:text-amber-400 transition cursor-pointer" id="terms-placeholder">Terms (soon)</a>
+        <a href="#" class="hover:text-amber-400 transition cursor-pointer" id="privacy-placeholder">Privacy (soon)</a>
+        <a href="https://onex.builders/apply" target="_blank" class="hover:text-amber-400 transition">Apply</a>
+      </div>
+    </div>
+    <div class="text-center text-[10px] text-gray-600 mt-4">
+      💬 This is a Discord community for Minecraft enthusiasts — no Minecraft server hosted here, just resources, guides, and community.
+    </div>
+  </footer>
+
+  <!-- Toast Message (for any future copy features) -->
+  <div id="toast-msg" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900/90 backdrop-blur-md text-amber-300 px-5 py-2 rounded-full text-sm font-mono border border-amber-500/50 shadow-lg transition-all duration-300 opacity-0 pointer-events-none z-50">
+    📋 Copied to clipboard!
+  </div>
+
+  <script>
+    (function() {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Smooth scroll for anchors
+      const allLinks = document.querySelectorAll('a[href^="#"]');
+      allLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href !== '#') {
+            const targetElement = document.querySelector(href);
+            if (targetElement) {
+              e.preventDefault();
+              targetElement.scrollIntoView({ behavior: 'smooth' });
+              history.pushState(null, '', href);
+            }
+          }
+        });
+      });
+
+      // Terms/Privacy placeholder alerts
+      const termsLink = document.getElementById('terms-placeholder');
+      const privacyLink = document.getElementById('privacy-placeholder');
+      if (termsLink) {
+        termsLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert("📄 Terms of Service are currently in development. They will be published soon at onex.builders/terms");
+        });
+      }
+      if (privacyLink) {
+        privacyLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert("🔒 Privacy Policy is coming soon. We'll update once ready. Thanks for your patience!");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
